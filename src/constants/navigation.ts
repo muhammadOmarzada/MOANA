@@ -19,19 +19,24 @@ export const MAIN_NAVIGATION: NavItem[] = [
     href: '/tour',
     children: [
       {
+        label: 'Indonesian Tour (Domestik)',
+        href: '/tourina',
+        description: 'Paket gowes asri Menoreh & wisata budaya Yogyakarta'
+      },
+      {
         label: 'English Tour (Mancanegara)',
         href: '/tour',
         description: 'Guided village cycling for international travelers'
       },
       {
-        label: 'Indonesian Tour (Domestik)',
-        href: '/tourina',
-        description: 'Paket gowes asri Menoreh & rute ramah keluarga'
-      },
-      {
         label: 'Corporate Tour (Outing Kantor)',
         href: '/corporate',
         description: 'Program gathering, team building, & CSR berdampak'
+      },
+      {
+        label: 'Kids Friendly Tour',
+        href: '/kids-friendly',
+        description: 'Rute gowes aman, datar, & edukatif untuk keluarga'
       }
     ]
   },

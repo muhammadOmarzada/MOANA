@@ -1,75 +1,11 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
+import { useDirectionalScrollReveal } from '@/hooks/useDirectionalScrollReveal';
 
 export default function AboutConceptSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
-
-  useEffect(() => {
-    let rafId: number;
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const el = sectionRef.current;
-        if (!el) return;
-
-        const currentScrollY = window.scrollY;
-        // Detect scroll direction (with 2px threshold to ignore micro-jitters)
-        if (Math.abs(currentScrollY - lastScrollY) > 2) {
-          setScrollDirection(currentScrollY > lastScrollY ? 'down' : 'up');
-          lastScrollY = currentScrollY;
-        }
-
-        const rect = el.getBoundingClientRect();
-        const windowH = window.innerHeight;
-
-        // In view when:
-        // 1. Top of section has entered into view (rect.top < windowH * 0.85)
-        // 2. Section hasn't scrolled past the top (rect.bottom > 140)
-        const inView = rect.top < windowH * 0.85 && rect.bottom > 140;
-        setIsVisible(inView);
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  // Helper to calculate responsive delays based on scroll direction
-  // Down: Heading (0) -> Card (1) -> P1 (2) -> P2 (3) -> P3 (4) -> Tagline (5)
-  // Up: Tagline (0) -> P3 (1) -> P2 (2) -> P1 (3) -> Card (4) -> Heading (5)
-  const getTransitionClass = (orderDown: number, orderUp: number, isTagline = false) => {
-    if (!isVisible) {
-      return isTagline
-        ? 'opacity-0 translate-y-7 scale-[0.98] duration-500 delay-0'
-        : 'opacity-0 translate-y-7 duration-500 delay-0';
-    }
-
-    const delays = [
-      'delay-100',
-      'delay-250',
-      'delay-400',
-      'delay-550',
-      'delay-700',
-      'delay-850',
-    ];
-    const activeIndex = scrollDirection === 'down' ? orderDown : orderUp;
-    const activeDelay = delays[activeIndex];
-
-    return isTagline
-      ? `opacity-100 translate-y-0 scale-100 duration-1000 ${activeDelay}`
-      : `opacity-100 translate-y-0 duration-900 ${activeDelay}`;
-  };
+  const { ref: sectionRef, getTransitionClass } = useDirectionalScrollReveal<HTMLElement>(0.85, 140);
 
   return (
     <section

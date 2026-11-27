@@ -14,7 +14,7 @@ export default function Navbar() {
   // Helper to determine active menu item from pathname
   const getActiveKeyFromPath = (path: string): string => {
     if (!path || path === '/') return 'home';
-    if (path.startsWith('/tour') || path.startsWith('/corporate')) return 'tour';
+    if (path.startsWith('/tour') || path.startsWith('/corporate') || path.startsWith('/kids')) return 'tour';
     if (path.startsWith('/about') || path.startsWith('/faq') || path.startsWith('/terms') || path.startsWith('/policy')) return 'about';
     if (path.startsWith('/gallery')) return 'gallery';
     if (path.startsWith('/contact')) return 'contact';
@@ -192,14 +192,7 @@ export default function Navbar() {
               </svg>
             </button>
             {tourDropdownOpen && (
-              <div className="absolute top-full left-0 w-52 bg-white border border-gray-100 shadow-xl rounded-2xl py-2.5 z-50">
-                <Link
-                  href="/tour"
-                  onClick={() => handleItemClick('tour')}
-                  className="block px-4 py-2 text-xs hover:bg-[#197680] hover:text-white text-[#05272E] font-bold transition-colors rounded-lg mx-1.5"
-                >
-                  ENGLISH TOUR
-                </Link>
+              <div className="absolute top-full left-0 w-56 bg-white border border-gray-100 shadow-xl rounded-2xl py-2.5 z-50">
                 <Link
                   href="/tourina"
                   onClick={() => handleItemClick('tour')}
@@ -208,11 +201,25 @@ export default function Navbar() {
                   INDONESIAN TOUR
                 </Link>
                 <Link
+                  href="/tour"
+                  onClick={() => handleItemClick('tour')}
+                  className="block px-4 py-2 text-xs hover:bg-[#197680] hover:text-white text-[#05272E] font-bold transition-colors rounded-lg mx-1.5"
+                >
+                  ENGLISH TOUR
+                </Link>
+                <Link
                   href="/corporate"
                   onClick={() => handleItemClick('tour')}
                   className="block px-4 py-2 text-xs hover:bg-[#197680] hover:text-white text-[#05272E] font-bold transition-colors rounded-lg mx-1.5"
                 >
                   CORPORATE TOUR
+                </Link>
+                <Link
+                  href="/kids-friendly"
+                  onClick={() => handleItemClick('tour')}
+                  className="block px-4 py-2 text-xs hover:bg-[#197680] hover:text-white text-[#05272E] font-bold transition-colors rounded-lg mx-1.5"
+                >
+                  KIDS FRIENDLY TOUR
                 </Link>
               </div>
             )}
@@ -331,14 +338,17 @@ export default function Navbar() {
 
           <div className="border-t border-gray-100 pt-3">
             <span className="text-[11px] text-gray-400 block mb-1.5">2. OUR TOUR</span>
-            <Link href="/tour" className="block py-1.5 pl-3 hover:text-moana-teal" onClick={() => setMobileMenuOpen(false)}>
-              2.1 ENGLISH TOUR
-            </Link>
             <Link href="/tourina" className="block py-1.5 pl-3 hover:text-moana-teal" onClick={() => setMobileMenuOpen(false)}>
-              2.2 INDONESIAN TOUR
+              2.1 INDONESIAN TOUR
+            </Link>
+            <Link href="/tour" className="block py-1.5 pl-3 hover:text-moana-teal" onClick={() => setMobileMenuOpen(false)}>
+              2.2 ENGLISH TOUR
             </Link>
             <Link href="/corporate" className="block py-1.5 pl-3 hover:text-moana-teal" onClick={() => setMobileMenuOpen(false)}>
               2.3 CORPORATE TOUR
+            </Link>
+            <Link href="/kids-friendly" className="block py-1.5 pl-3 hover:text-moana-teal" onClick={() => setMobileMenuOpen(false)}>
+              2.4 KIDS FRIENDLY TOUR
             </Link>
           </div>
 

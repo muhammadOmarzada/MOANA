@@ -6,20 +6,15 @@ export default function VideoShowcaseSection() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section id="video" className="py-16 md:py-20 px-4 md:px-8 bg-[#FFF6BA]/70 scroll-mt-20">
+    <section id="video" className="py-16 md:py-20 px-4 md:px-8 bg-[#2EACAD] scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="flex items-center justify-center gap-2">
-            <svg className="w-8 h-8 text-[#574B16]" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M6 26C6 26 8 16 16 10C24 4 28 6 28 6C28 6 26 14 20 20C14 26 6 26 6 26Z" />
-            </svg>
-            <h2 className="mansalva-regular text-3xl sm:text-4xl lg:text-5xl text-[#574B16] tracking-wide">
-              Watch our story come to life
-            </h2>
-          </div>
-          <p className="mt-1 text-sm sm:text-base font-semibold text-[#574B16]/90">
+          <h2 className="mansalva-regular text-3xl sm:text-4xl lg:text-5xl text-white tracking-wide">
+            Watch our story come to life
+          </h2>
+          <p className="mt-1 text-sm sm:text-base font-semibold text-white/90">
             see how MOANA turns travel into meaningful impact!
           </p>
         </div>
