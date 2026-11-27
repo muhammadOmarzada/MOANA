@@ -1,6 +1,7 @@
 import React from 'react';
 import Navbar from '@/components/layout/Navbar';
 import HeroSection from '@/components/home/HeroSection';
+import WaveDivider from '@/components/home/WaveDivider';
 import AboutConceptSection from '@/components/home/AboutConceptSection';
 import PopularToursSection from '@/components/home/PopularToursSection';
 import ReviewsAndExpectationsSection from '@/components/home/ReviewsAndExpectationsSection';
@@ -19,6 +20,9 @@ export default function HomePage() {
       <main className="flex-1">
         {/* Hero Banner with Split Layout & Slider */}
         <HeroSection />
+
+        {/* Curved Wave Divider with Looping Mansalva Text */}
+        <WaveDivider />
 
         {/* Brand Concept & Founder Story */}
         <AboutConceptSection />

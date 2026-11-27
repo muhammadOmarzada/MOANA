@@ -46,8 +46,8 @@ export default function AboutConceptSection() {
   }, []);
 
   // Helper to calculate responsive delays based on scroll direction
-  // Down: Heading (0) -> Subtitle (1) -> Card (2) -> P1 (3) -> P2 (4) -> P3 (5) -> Tagline (6)
-  // Up: Tagline (0) -> P3 (1) -> P2 (2) -> P1 (3) -> Card (4) -> Subtitle (5) -> Heading (6)
+  // Down: Heading (0) -> Card (1) -> P1 (2) -> P2 (3) -> P3 (4) -> Tagline (5)
+  // Up: Tagline (0) -> P3 (1) -> P2 (2) -> P1 (3) -> Card (4) -> Heading (5)
   const getTransitionClass = (orderDown: number, orderUp: number, isTagline = false) => {
     if (!isVisible) {
       return isTagline
@@ -57,12 +57,11 @@ export default function AboutConceptSection() {
 
     const delays = [
       'delay-100',
-      'delay-200',
-      'delay-350',
-      'delay-500',
-      'delay-650',
-      'delay-800',
-      'delay-950',
+      'delay-250',
+      'delay-400',
+      'delay-550',
+      'delay-700',
+      'delay-850',
     ];
     const activeIndex = scrollDirection === 'down' ? orderDown : orderUp;
     const activeDelay = delays[activeIndex];
@@ -75,7 +74,7 @@ export default function AboutConceptSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-16 md:py-20 px-4 md:px-8 bg-white overflow-hidden"
+      className="pt-10 md:pt-12 pb-16 md:pb-20 px-4 md:px-8 bg-white overflow-hidden"
     >
       <div className="max-w-6xl mx-auto">
         
@@ -84,19 +83,11 @@ export default function AboutConceptSection() {
           <h2
             className={`mansalva-regular text-3xl sm:text-4xl lg:text-5xl text-[#2EACAD] tracking-wide transform transition-all ease-out ${getTransitionClass(
               0,
-              6
+              5
             )}`}
           >
             Discover Yogyakarta in authentic way
           </h2>
-          <p
-            className={`mt-2 text-base sm:text-lg text-[#2EACAD] font-semibold tracking-wide transform transition-all ease-out ${getTransitionClass(
-              1,
-              5
-            )}`}
-          >
-            This is our tour concept
-          </p>
         </div>
 
         {/* Main Content: Left Photo Paper Card + Right Text Narrative */}
@@ -105,7 +96,7 @@ export default function AboutConceptSection() {
           {/* Left Column: Polaroid Card with Cyclist Waving & Tape Overlay */}
           <div
             className={`shrink-0 flex justify-center w-full md:w-auto transform transition-all ease-out ${getTransitionClass(
-              2,
+              1,
               4
             )}`}
           >
@@ -158,7 +149,7 @@ export default function AboutConceptSection() {
           <div className="flex-1 max-w-2xl space-y-5 sm:space-y-6 text-[15px] sm:text-[16px] leading-relaxed text-black text-justify">
             <p
               className={`transform transition-all ease-out ${getTransitionClass(
-                3,
+                2,
                 3
               )}`}
             >
@@ -167,7 +158,7 @@ export default function AboutConceptSection() {
 
             <p
               className={`transform transition-all ease-out ${getTransitionClass(
-                4,
+                3,
                 2
               )}`}
             >
@@ -176,7 +167,7 @@ export default function AboutConceptSection() {
 
             <p
               className={`transform transition-all ease-out ${getTransitionClass(
-                5,
+                4,
                 1
               )}`}
             >
@@ -186,7 +177,7 @@ export default function AboutConceptSection() {
             {/* Closing Tagline */}
             <p
               className={`mansalva-regular text-2xl sm:text-3xl text-[#2EACAD] pt-3 text-center md:text-left transform transition-all ease-out ${getTransitionClass(
-                6,
+                5,
                 0,
                 true
               )}`}
